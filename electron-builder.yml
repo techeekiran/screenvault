@@ -1,0 +1,61 @@
+appId: io.screenvault.desktop
+productName: ScreenVault
+copyright: Copyright © 2026 ScreenVault Contributors
+directories:
+  output: release
+  buildResources: assets
+files:
+  - dist/**/*
+  - dist-electron/**/*
+  - assets/**/*
+  - package.json
+asarUnpack:
+  - node_modules/ffmpeg-static/**/*
+  - node_modules/ffprobe-static/**/*
+  - node_modules/@huggingface/transformers/**/*
+  - node_modules/onnxruntime-node/**/*
+win:
+  icon: assets/icon.png
+  target:
+    - target: nsis
+      arch:
+        - x64
+    - target: portable
+      arch:
+        - x64
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: ScreenVault
+mac:
+  icon: assets/icon.png
+  category: public.app-category.productivity
+  hardenedRuntime: false
+  extendInfo:
+    NSMicrophoneUsageDescription: ScreenVault needs microphone access to record voiceovers and meetings.
+    NSCameraUsageDescription: ScreenVault needs camera access to record webcam picture-in-picture video.
+    NSAudioCaptureUsageDescription: ScreenVault needs system audio access to capture meeting and desktop sound.
+    NSDesktopCaptureUsageDescription: ScreenVault needs screen recording access to capture your display or windows.
+  target:
+    - target: dmg
+      arch:
+        - x64
+        - arm64
+    - target: zip
+      arch:
+        - x64
+        - arm64
+linux:
+  icon: assets/icon.png
+  category: AudioVideo
+  maintainer: ScreenVault Contributors
+  synopsis: Free unlimited AI screen recorder and meeting assistant
+  target:
+    - target: AppImage
+      arch:
+        - x64
+    - target: deb
+      arch:
+        - x64
