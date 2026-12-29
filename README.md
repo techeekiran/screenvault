@@ -84,4 +84,4 @@ Installers are written to the `release/` folder. A ready-to-use GitHub Actions w
 
 ## License
 
-MIT — Free forever for personal and commercial use.
+MIT — Free forever for personal use.
